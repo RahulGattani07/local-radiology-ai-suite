@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "radiology-books": {
+      "command": "/path/to/local-radiology-ai-suite/.venv/bin/python",
+      "args": ["/path/to/local-radiology-ai-suite/mcp_servers/radiology_books_mcp.py"],
+      "env": {
+        "RADIOLOGY_BOOKS_DIR": "/path/to/local-radiology-ai-suite/library"
+      },
+      "timeoutSeconds": 180
+    },
+    "medgemma-local": {
+      "command": "/path/to/local-radiology-ai-suite/.venv/bin/python",
+      "args": ["/path/to/local-radiology-ai-suite/mcp_servers/medgemma_mcp.py"],
+      "env": {
+        "REPORTING_CONFIG_PATH": "/path/to/local-radiology-ai-suite/config/machine.json",
+        "RADIOLOGY_BOOKS_DIR": "/path/to/local-radiology-ai-suite/library"
+      },
+      "timeoutSeconds": 300
+    }
+  }
+}

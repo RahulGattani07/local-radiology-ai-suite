@@ -1,0 +1,68 @@
+{
+  "machine_role": "local_workstation",
+  "hourly_check_enabled": false,
+  "startup_launch_enabled": false,
+  "paths": {
+    "repo_root": "./",
+    "include_radiant_storage": false,
+    "radiant_storage_dir": "/path/to/RadiAntDB/RadiAnt.rdvdata/storage",
+    "dicom_archive_dir": "/path/to/DICOM_ARCHIVE",
+    "dicom_archive_days": 14,
+    "use_zip_fallback": true,
+    "db_path": "./state/cases.db",
+    "drafts_dir": "./drafts",
+    "templates_dir": "./templates",
+    "default_doctor_profile": "./doctors/dr_sample.json",
+    "lock_file": "./state/hourly_check.lock",
+    "hourly_log_file": "./state/logs/hourly_check.log",
+    "startup_log_file": "./state/logs/startup.log"
+  },
+  "reporting": {
+    "stability_sec": 180,
+    "multi_scan_page_break": true,
+    "auto_publish_high_confidence": false,
+    "require_user_publish_instruction": true,
+    "email_recipient": ""
+  },
+  "local_medgemma": {
+    "enabled": true,
+    "provider": "ollama",
+    "ollama_base_url": "http://127.0.0.1:11434",
+    "local_compat_base_url": "http://127.0.0.1:8080/v1",
+    "model": "medgemma2:e4b",
+    "fallback_model": "medgemma2",
+    "timeout_sec": 300,
+    "max_tool_turns": 4,
+    "max_images_per_call": 2,
+    "temperature": 0.0,
+    "num_ctx": 8192,
+    "visual_num_ctx": 8192,
+    "num_predict": 1536,
+    "keep_alive": "15m",
+    "think": false,
+    "top_k": 1,
+    "tool_output_char_cap": 3500,
+    "image_long_edge_px": 896,
+    "json_output": true
+  },
+  "model_routing_primary": {
+    "menial_housekeeping": "local-fast",
+    "fetch_and_triage": "local-fast",
+    "clinical_draft": "local-primary",
+    "escalation_verify_publish": "local-verifier"
+  },
+  "verifier_fallback": "local-primary",
+  "reading": {
+    "full_coverage": true,
+    "ct_slab_mm": 5.0,
+    "ct_tiles_per_sheet": 9,
+    "mr_tiles_per_sheet": 16,
+    "auto_mpr": true
+  },
+  "learning": {
+    "enabled": true,
+    "knowledge_dir": "./knowledge",
+    "finals_dir": "./finals",
+    "promote_after_repeats": 3
+  }
+}
